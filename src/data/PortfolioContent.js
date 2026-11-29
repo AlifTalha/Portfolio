@@ -542,6 +542,22 @@ export const PortfolioContent = {
     ],
   },
 
+  problemSolving: {
+    tag: "Problem Solving",
+    title: "LeetCode",
+    titleHighlight: "Practice",
+    description:
+      "Data structures and algorithms practice on LeetCode, with solved problems across easy and medium difficulty.",
+    profileUrl: "https://leetcode.com/u/aliftalha/",
+    username: "aliftalha",
+    solved: "350+",
+    difficulties: [
+      { label: "Easy", percent: 72 },
+      { label: "Medium", percent: 45 },
+      { label: "Hard", percent: 18 },
+    ],
+  },
+
   socialSidebar: [
     {
       name: "GitHub",
@@ -552,6 +568,11 @@ export const PortfolioContent = {
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/aliftalha/",
       icon: "linkedin",
+    },
+    {
+      name: "LeetCode",
+      url: "https://leetcode.com/u/aliftalha/",
+      icon: "leetcode",
     },
     {
       name: "Twitter",
@@ -598,6 +619,11 @@ export const PortfolioContent = {
         name: "LinkedIn",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
         url: "https://www.linkedin.com/in/aliftalha/",
+      },
+      {
+        name: "LeetCode",
+        icon: "https://cdn.simpleicons.org/leetcode/ffffff",
+        url: "https://leetcode.com/u/aliftalha/",
       },
     ],
     form: {

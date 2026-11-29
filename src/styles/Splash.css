@@ -34,6 +34,17 @@
   text-align: center;
 }
 
+.splash-photo {
+  width: 140px;
+  height: 140px;
+  margin-bottom: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2px solid rgba(186, 128, 255, 0.4);
+  box-shadow: 0 10px 36px rgba(186, 128, 255, 0.22);
+}
+
 .splash-name {
   margin: 0;
   color: #ffffff;

@@ -1,0 +1,131 @@
+.practice-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 48px;
+  padding: 36px 40px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.practice-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.practice-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.practice-logo {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.practice-kicker {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  background: linear-gradient(135deg, var(--accent), #9d6bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.practice-total-number {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent), #9d6bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.practice-total-label {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.practice-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(186, 128, 255, 0.12);
+  border: 1px solid rgba(186, 128, 255, 0.28);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.practice-link:hover {
+  background: rgba(186, 128, 255, 0.22);
+  border-color: rgba(186, 128, 255, 0.5);
+}
+
+.practice-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.practice-bar-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.practice-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.practice-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.practice-bar-easy {
+  background: #00b8a3;
+}
+
+.practice-bar-medium {
+  background: #ffc01e;
+}
+
+.practice-bar-hard {
+  background: #ff375f;
+}
+
+@media (max-width: 720px) {
+  .practice-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 32px;
+    padding: 24px;
+  }
+
+  .practice-total-number {
+    font-size: 52px;
+  }
+}

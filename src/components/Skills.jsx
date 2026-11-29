@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import PortfolioContent from "../data/PortfolioContent";
+import ProblemSolving from "./ProblemSolving";
 import "../styles/Skills.css";
 
 const SKILLS_PER_PAGE = 6;
@@ -215,6 +216,8 @@ export default function Skills() {
             </div>
           </motion.div>
         )}
+
+        <ProblemSolving />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}

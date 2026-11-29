@@ -10,7 +10,7 @@ import {
 import { Suspense, useRef, useState, useEffect } from "react";
 import PortfolioContent from "../data/PortfolioContent";
 import "../styles/Hero.css";
-import cvPDF from "../assets/CV/my_cv.pdf";
+import cvPDF from "../assets/CV/ALIF_HOSSAIN_TALHA.pdf";
 
 function Avatar3D() {
   const meshRef = useRef();
@@ -141,7 +141,7 @@ export default function Hero() {
     setTimeout(() => {
       const link = document.createElement("a");
       link.href = cvPDF;
-      link.download = "ALIF_TALHA_CV.pdf";
+      link.download = "ALIF_HOSSAIN_TALHA.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
