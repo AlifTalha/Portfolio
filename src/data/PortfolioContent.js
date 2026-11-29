@@ -9,6 +9,7 @@ import Project8 from "../assets/images/property-file.png";
 import Project9 from "../assets/images/news.png";
 import Project10 from "../assets/images/astro.png";
 import paperImage from "../assets/images/paper.jpg";
+import githubLogo from "../assets/logo/github.png";
 export const PortfolioContent = {
   about: {
     tag: "About Me",
@@ -581,7 +582,7 @@ export const PortfolioContent = {
     },
     {
       name: "Email",
-      url: "mailto:uzaaiaamirr@gmail.com",
+      url: "mailto:hossainalif696@gmail.com",
       icon: "globe",
     },
   ],
@@ -596,7 +597,7 @@ export const PortfolioContent = {
       {
         icon: "email", // Changed from emoji to string identifier
         title: "Email",
-        value: "uzaaiaamirr@gmail.com",
+        value: "hossainalif696@gmail.com",
       },
       {
         icon: "location",
@@ -612,7 +613,7 @@ export const PortfolioContent = {
     social: [
       {
         name: "GitHub",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        icon: githubLogo,
         url: "https://github.com/AlifTalha",
       },
       {
