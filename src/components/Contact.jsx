@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { useState, useEffect, useCallback } from "react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
 import PortfolioContent from "../data/PortfolioContent";
 import "../styles/Contact.css";
 
@@ -13,109 +12,17 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
-  const [cooldownRemaining, setCooldownRemaining] = useState(0);
-
-  const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-  const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
-  const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
-
-  const formatTime = useCallback((milliseconds) => {
-    const seconds = Math.floor(milliseconds / 1000);
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-
-    if (hours > 0) {
-      return `${hours}h ${minutes}m ${secs}s`;
-    } else if (minutes > 0) {
-      return `${minutes}m ${secs}s`;
-    } else {
-      return `${secs}s`;
-    }
-  }, []);
-
-  const startCountdown = useCallback(
-    (remaining) => {
-      const interval = setInterval(() => {
-        setCooldownRemaining((prev) => {
-          const newTime = prev - 1000;
-          if (newTime <= 0) {
-            clearInterval(interval);
-            localStorage.removeItem("lastEmailSent");
-            setStatus({ type: "", message: "" });
-            return 0;
-          }
-          setStatus({
-            type: "info",
-            message: `Please wait ${formatTime(newTime)} before sending another message.`,
-          });
-          return newTime;
-        });
-      }, 1000);
-
-      return () => clearInterval(interval);
-    },
-    [formatTime],
-  );
-
-  const checkCooldown = useCallback(() => {
-    const lastSent = localStorage.getItem("lastEmailSent");
-    if (lastSent) {
-      const lastSentTime = parseInt(lastSent, 10);
-      const currentTime = Date.now();
-      const timeDiff = currentTime - lastSentTime;
-      const cooldownPeriod = 24 * 60 * 60 * 1000;
-
-      if (timeDiff < cooldownPeriod) {
-        const remaining = cooldownPeriod - timeDiff;
-        setCooldownRemaining(remaining);
-        startCountdown(remaining);
-        setStatus({
-          type: "info",
-          message: `Please wait ${formatTime(remaining)} before sending another message.`,
-        });
-        return true;
-      } else {
-        localStorage.removeItem("lastEmailSent");
-        setCooldownRemaining(0);
-        return false;
-      }
-    }
-    return false;
-  }, [startCountdown, formatTime]);
-
-  useEffect(() => {
-    if (PUBLIC_KEY) {
-      emailjs.init(PUBLIC_KEY);
-    }
-    checkCooldown();
-  }, [PUBLIC_KEY, checkCooldown]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus({ type: "", message: "" });
 
-    if (checkCooldown()) {
-      setIsSubmitting(false);
-      return;
-    }
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
 
-    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      setStatus({
-        type: "error",
-        message:
-          "Email service is not configured. Please contact the administrator.",
-      });
-      setIsSubmitting(false);
-      return;
-    }
-
-    if (
-      !formData.name.trim() ||
-      !formData.email.trim() ||
-      !formData.message.trim()
-    ) {
+    if (!name || !email || !message) {
       setStatus({
         type: "error",
         message: "Please fill in all fields.",
@@ -125,7 +32,7 @@ export default function Contact() {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!emailRegex.test(email)) {
       setStatus({
         type: "error",
         message: "Please enter a valid email address.",
@@ -134,81 +41,27 @@ export default function Contact() {
       return;
     }
 
-    const templateParams = {
-      name: formData.name,
-      email: formData.email,
-      message: formData.message,
-      subject: `Portfolio Contact from ${formData.name}`,
-      time: new Date().toLocaleString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-      year: new Date().getFullYear(),
-      reply_to: formData.email,
-    };
-
     try {
-      const response = await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        templateParams,
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      const data = await response.json().catch(() => ({}));
 
-      if (response.status === 200) {
-        localStorage.setItem("lastEmailSent", Date.now().toString());
-        setCooldownRemaining(24 * 60 * 60 * 1000);
-
-        setStatus({
-          type: "success",
-          message: "Message sent successfully! I'll get back to you soon.",
-        });
-        setFormData({ name: "", email: "", message: "" });
-
-        startCountdown(24 * 60 * 60 * 1000);
-      } else {
-        throw new Error(`Unexpected status: ${response.status}`);
-      }
-    } catch (error) {
-      let errorMessage = "Failed to send message. Please try again later.";
-
-      if (error.text) {
-        try {
-          const parsed = JSON.parse(error.text);
-          if (parsed.message) {
-            errorMessage = parsed.message;
-          } else if (parsed.error) {
-            errorMessage = parsed.error;
-          }
-        } catch (e) {
-          if (typeof error.text === "string" && error.text.includes("412")) {
-            errorMessage =
-              "Gmail authentication error. Please reconnect your Gmail service in EmailJS dashboard.";
-          } else {
-            errorMessage = error.text;
-          }
-        }
-      } else if (error.message) {
-        if (error.message.includes("401") || error.message.includes("403")) {
-          errorMessage =
-            "Invalid EmailJS credentials. Please check your API keys.";
-        } else if (error.message.includes("404")) {
-          errorMessage =
-            "Service or Template not found. Please check your IDs.";
-        } else if (error.message.includes("412")) {
-          errorMessage =
-            "Gmail authentication error. Please reconnect your Gmail service in EmailJS dashboard.";
-        } else {
-          errorMessage = error.message;
-        }
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message. Please try again later.");
       }
 
       setStatus({
+        type: "success",
+        message: "Welcome email sent. Please check your inbox.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      setStatus({
         type: "error",
-        message: errorMessage,
+        message: error.message || "Failed to send message. Please try again later.",
       });
     } finally {
       setIsSubmitting(false);
@@ -401,7 +254,7 @@ export default function Contact() {
                 onChange={handleChange}
                 placeholder={contact.form.namePlaceholder}
                 required
-                disabled={isSubmitting || cooldownRemaining > 0}
+                disabled={isSubmitting}
                 autoComplete="name"
               />
             </div>
@@ -415,7 +268,7 @@ export default function Contact() {
                 onChange={handleChange}
                 placeholder={contact.form.emailPlaceholder}
                 required
-                disabled={isSubmitting || cooldownRemaining > 0}
+                disabled={isSubmitting}
                 autoComplete="email"
               />
             </div>
@@ -429,7 +282,7 @@ export default function Contact() {
                 placeholder={contact.form.messagePlaceholder}
                 rows="5"
                 required
-                disabled={isSubmitting || cooldownRemaining > 0}
+                disabled={isSubmitting}
               />
             </div>
 
@@ -442,15 +295,13 @@ export default function Contact() {
             <button
               type="submit"
               className="submit-btn"
-              disabled={isSubmitting || cooldownRemaining > 0}
+              disabled={isSubmitting}
             >
               {isSubmitting ? (
                 <>
                   <SpinnerIcon />
                   Sending...
                 </>
-              ) : cooldownRemaining > 0 ? (
-                ` Wait ${formatTime(cooldownRemaining)}`
               ) : (
                 <>
                   <SendIcon />
