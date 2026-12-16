@@ -9,6 +9,8 @@ import Project8 from "../assets/images/property-file.png";
 import Project9 from "../assets/images/news.png";
 import Project10 from "../assets/images/astro.png";
 import paperImage from "../assets/images/paper.jpg";
+import awardImage from "../assets/images/award24Convo.JPG";
+import convoImage from "../assets/images/convoimage.jpeg";
 import githubLogo from "../assets/logo/github.png";
 export const PortfolioContent = {
   about: {
@@ -16,7 +18,7 @@ export const PortfolioContent = {
     title: "Passionate about creating",
     titleHighlight: "digital experiences",
     paragraphs: [
-      "I'm a Full Stack Developer with a passion for building elegant, responsive, and user-friendly web applications. With over 4 years of experience, I've worked on various projects ranging from startup MVPs to enterprise-level applications.",
+      "I'm a Full Stack Developer with a passion for building elegant, responsive, and user-friendly web applications. With over 2.5 years of experience, I've worked on various projects ranging from startup MVPs to enterprise-level applications.",
       "My approach combines clean code with beautiful design, ensuring that every project I work on is both functional and visually appealing. I believe in continuous learning and staying up-to-date with the latest technologies.",
     ],
     stats: [
@@ -24,6 +26,25 @@ export const PortfolioContent = {
       { number: "20+", label: "Projects" },
       { number: "12", label: "Technologies" },
     ],
+    award: {
+      images: [
+        {
+          src: convoImage,
+          position: "22% center",
+          alt: "Alif Hossain Talha at the 24th convocation ceremony",
+        },
+        {
+          src: awardImage,
+          position: "center 33%",
+          alt: "Alif Hossain Talha receiving the Magna Cum Laude award",
+        },
+      ],
+      kicker: "Academic Award",
+      title: "Magna Cum Laude",
+      honor: "Silver Medal",
+      description: "For Academic Excellence",
+      place: "American International University Bangladesh",
+    },
     skills: [
       { name: "Express.js", level: 95 },
       { name: "Next.js", level: 90 },

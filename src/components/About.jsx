@@ -1,10 +1,23 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import PortfolioContent from "../data/PortfolioContent";
 import profileImage from "../assets/images/photo.png";
 import "../styles/About.css";
 
 export default function About() {
   const { about } = PortfolioContent;
+  const awardImages = about.award?.images ?? [];
+  const [awardIndex, setAwardIndex] = useState(0);
+
+  useEffect(() => {
+    if (awardImages.length < 2) return undefined;
+
+    const timer = window.setInterval(() => {
+      setAwardIndex((current) => (current + 1) % awardImages.length);
+    }, 7000);
+
+    return () => window.clearInterval(timer);
+  }, [awardImages.length]);
 
   return (
     <section className="about" id="about">
@@ -68,6 +81,7 @@ export default function About() {
                 </div>
               ))}
             </div>
+
           </motion.div>
 
           <motion.div
@@ -96,6 +110,45 @@ export default function About() {
             ))}
           </motion.div>
         </div>
+
+        {about.award && (
+          <motion.article
+            className="about-award"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            viewport={{ once: true }}
+          >
+            <figure className="about-award-frame">
+              {awardImages.map((image, imageIndex) =>
+                imageIndex === awardIndex ? null : (
+                  <img
+                    key={`${image.src}-preload`}
+                    src={image.src}
+                    alt=""
+                    hidden
+                  />
+                ),
+              )}
+              {awardImages[awardIndex] && (
+                <img
+                  key={awardImages[awardIndex].src}
+                  className="about-award-photo"
+                  src={awardImages[awardIndex].src}
+                  alt={awardImages[awardIndex].alt}
+                  style={{ objectPosition: awardImages[awardIndex].position }}
+                />
+              )}
+            </figure>
+            <div className="about-award-copy">
+              <span className="about-award-kicker">{about.award.kicker}</span>
+              <h3 className="about-award-title">{about.award.title}</h3>
+              <p className="about-award-honor">{about.award.honor}</p>
+              <p className="about-award-text">{about.award.description}</p>
+              <p className="about-award-place">{about.award.place}</p>
+            </div>
+          </motion.article>
+        )}
       </div>
     </section>
   );
